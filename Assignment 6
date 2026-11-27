@@ -1,1 +1,81 @@
+#include <stdio.h>
+#include <string.h>
 
+struct Device {
+    int id;
+    char type[10];
+    float vf;
+    float ir;
+    float vr;
+    char status[6];
+};
+
+struct Device get_device(int index) {
+    struct Device d;
+
+    printf("\nDevice %d ID: ", index + 1);
+    scanf("%d", &d.id);
+
+    printf("Type (BJT / Diode / MOSFET / LED): ");
+    scanf("%9s", d.type);
+
+    printf("Vf (V): ");
+    scanf("%f", &d.vf);
+
+    printf("Ir (mA): ");
+    scanf("%f", &d.ir);
+
+    printf("Vr (V): ");
+    scanf("%f", &d.vr);
+
+    return d;
+}
+
+void check_device(struct Device *d) {
+    float max_vf, max_ir, max_vr;
+
+    if (strcmp(d->type, "BJT") == 0) {
+        max_vf = 0.9f; max_ir = 10.0f; max_vr = 40.0f;
+    } else if (strcmp(d->type, "Diode") == 0) {
+        max_vf = 0.8f; max_ir = 5.0f; max_vr = 50.0f;
+    } else if (strcmp(d->type, "MOSFET") == 0) {
+        max_vf = 4.0f; max_ir = 1.0f; max_vr = 60.0f;
+    } else if (strcmp(d->type, "LED") == 0) {
+        max_vf = 3.6f; max_ir = 10.0f; max_vr = 5.0f;
+    } else {
+        strcpy(d->status, "FAIL");
+        return;
+    }
+
+    if (d->vf <= max_vf && d->ir <= max_ir && d->vr <= max_vr) {
+        strcpy(d->status, "PASS");
+    } else {
+        strcpy(d->status, "FAIL");
+    }
+}
+
+int main() {
+    int n, failed = 0;
+    struct Device list[100];
+
+    printf("Number of devices: ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 100) {
+        printf("Invalid count.\n");
+        return 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        list[i] = get_device(i);
+        check_device(&list[i]);
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("\nID: %d | Type: %s | Status: %s\n", list[i].id, list[i].type, list[i].status);
+        if (strcmp(list[i].status, "FAIL") == 0) {
+            failed++;
+        }
+    }
+
+    printf("\nFailed devices: %d\n", failed);
+    return 0;
+}
