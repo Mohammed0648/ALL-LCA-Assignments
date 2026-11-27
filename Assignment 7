@@ -1,1 +1,79 @@
+#include <stdio.h>
+#include <string.h>
 
+struct Student {
+    char name[50];
+    int prn;
+    int m1;
+    int m2;
+    int m3;
+    int total;
+    float percent;
+    char status[10];
+};
+
+void get_students(struct Student list[], int count) {
+    for (int i = 0; i < count; i++) {
+        printf("\nEnter details for student %d:\n", i + 1);
+
+        printf("Enter name: ");
+        scanf(" %49[^\n]", list[i].name);
+
+        printf("Enter PRN: ");
+        scanf("%d", &list[i].prn);
+
+        printf("Enter marks in subject 1: ");
+        scanf("%d", &list[i].m1);
+
+        printf("Enter marks in subject 2: ");
+        scanf("%d", &list[i].m2);
+
+        printf("Enter marks in subject 3: ");
+        scanf("%d", &list[i].m3);
+    }
+}
+
+void calc_results(struct Student list[], int count) {
+    for (int i = 0; i < count; i++) {
+        list[i].total = list[i].m1 + list[i].m2 + list[i].m3;
+        list[i].percent = list[i].total / 3.0f;
+
+        if (list[i].m1 >= 35 && list[i].m2 >= 35 && list[i].m3 >= 35) {
+            strcpy(list[i].status, "PASS");
+        } else {
+            strcpy(list[i].status, "FAIL");
+        }
+    }
+}
+
+void show_results(struct Student list[], int count) {
+    for (int i = 0; i < count; i++) {
+        printf("\n===== Student Result =====\n");
+        printf("Name: %s\n", list[i].name);
+        printf("PRN: %d\n", list[i].prn);
+        printf("Subject 1 Marks: %d\n", list[i].m1);
+        printf("Subject 2 Marks: %d\n", list[i].m2);
+        printf("Subject 3 Marks: %d\n", list[i].m3);
+        printf("Total Marks: %d / 300\n", list[i].total);
+        printf("Percentage: %.2f%%\n", list[i].percent);
+        printf("Result: %s\n", list[i].status);
+    }
+}
+
+int main() {
+    int count;
+
+    printf("Enter number of students: ");
+    if (scanf("%d", &count) != 1 || count < 1 || count > 100) {
+        printf("Invalid number of students.\n");
+        return 1;
+    }
+
+    struct Student list[100];
+
+    get_students(list, count);
+    calc_results(list, count);
+    show_results(list, count);
+
+    return 0;
+}
