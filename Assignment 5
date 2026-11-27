@@ -1,1 +1,92 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
 
+void read_line(char *str, int size) {
+    fgets(str, size, stdin);
+    str[strcspn(str, "\n")] = '\0';
+}
+
+int main() {
+    int choice;
+    char s1[100], s2[100], sub[50], ch;
+    char *ptr;
+
+    while (1) {
+        printf("\n1. Length  2. Copy  3. Concat  4. Compare  5. Find char\n");
+        printf("6. Find sub  7. Tokenize  8. Upper  9. Lower  10. Exit\n");
+        printf("Choice: ");
+
+        if (scanf("%d", &choice) != 1) {
+            printf("Enter a number.\n");
+            while (getchar() != '\n') {}
+            continue;
+        }
+        getchar();
+
+        if (choice == 10) break;
+
+        printf("Enter string: ");
+        read_line(s1, sizeof(s1));
+
+        switch (choice) {
+            case 1:
+                printf("Length = %zu\n", strlen(s1));
+                break;
+            case 2:
+                strcpy(s2, s1);
+                printf("Copied: %s\n", s2);
+                break;
+            case 3:
+                printf("Second string: ");
+                read_line(s2, sizeof(s2));
+                strcat(s1, s2);
+                printf("Joined: %s\n", s1);
+                break;
+            case 4:
+                printf("Second string: ");
+                read_line(s2, sizeof(s2));
+                int cmp = strcmp(s1, s2);
+                if (cmp == 0) printf("Equal\n");
+                else if (cmp < 0) printf("First is smaller\n");
+                else printf("First is larger\n");
+                break;
+            case 5:
+                printf("Character: ");
+                scanf(" %c", &ch);
+                getchar();
+                ptr = strchr(s1, ch);
+                if (ptr) printf("Found at index %ld\n", ptr - s1);
+                else printf("Not found\n");
+                break;
+            case 6:
+                printf("Substring: ");
+                read_line(sub, sizeof(sub));
+                ptr = strstr(s1, sub);
+                if (ptr) printf("Found at index %ld\n", ptr - s1);
+                else printf("Not found\n");
+                break;
+            case 7:
+                printf("Delimiters: ");
+                read_line(s2, sizeof(s2));
+                ptr = strtok(s1, s2);
+                while (ptr != NULL) {
+                    printf("- %s\n", ptr);
+                    ptr = strtok(NULL, s2);
+                }
+                break;
+            case 8:
+                for (int i = 0; s1[i]; i++) s1[i] = toupper((unsigned char)s1[i]);
+                printf("Upper: %s\n", s1);
+                break;
+            case 9:
+                for (int i = 0; s1[i]; i++) s1[i] = tolower((unsigned char)s1[i]);
+                printf("Lower: %s\n", s1);
+                break;
+            default:
+                printf("Invalid choice.\n");
+        }
+    }
+
+    return 0;
+}
