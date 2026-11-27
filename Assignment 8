@@ -1,1 +1,30 @@
+#include <stdio.h>
 
+void swap_nums(int *ptr_a, int *ptr_b) {
+    int temp = *ptr_a;
+    *ptr_a = *ptr_b;
+    *ptr_b = temp;
+}
+
+int main() {
+    int a, b;
+
+    printf("Enter first number: ");
+    scanf("%d", &a);
+
+    printf("Enter second number: ");
+    scanf("%d", &b);
+
+    int *ptr_a = &a;
+    int *ptr_b = &b;
+
+    printf("\nBefore swapping:\n");
+    printf("First = %d, Second = %d\n", *ptr_a, *ptr_b);
+
+    swap_nums(ptr_a, ptr_b);
+
+    printf("\nAfter swapping:\n");
+    printf("First = %d, Second = %d\n", *ptr_a, *ptr_b);
+
+    return 0;
+}
